@@ -1,0 +1,1206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larry Honrada — Senior Software & AI Engineer</title>
+<meta name="description" content="Larry Qujardo Honrada — Senior Software Engineer and Senior AI Engineer. Production ML platforms, retrieval-augmented generation, and LLM-powered automation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root {
+    --bg: #0c1317;
+    --ink: #e9e4da;
+    --ink-soft: #c9c5bc;
+    --muted: #9aa3a1;
+    --hair: rgba(233, 228, 218, 0.12);
+    --hair-strong: rgba(233, 228, 218, 0.22);
+    --accent: #c9b68e;
+    --panel: rgba(8, 13, 16, 0.5);
+    --serif: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --wrap: 1080px;
+    --ease: cubic-bezier(.22, .61, .36, 1);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg) radial-gradient(120% 80% at 50% 0%, #1b252c 0%, #0c1317 60%) fixed;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: rgba(201, 182, 142, 0.3); }
+  a { color: inherit; }
+
+  /* ---------- 3D scene layers ---------- */
+  #scene {
+    position: fixed; inset: 0;
+    width: 100%; height: 100vh;
+    display: block;
+    z-index: 0;
+    opacity: 0;
+    transition: opacity 2.4s var(--ease);
+  }
+  #scene.ready { opacity: 1; }
+  .veil {
+    position: fixed; inset: 0; z-index: 1; pointer-events: none;
+    background:
+      linear-gradient(to bottom, rgba(8,13,16,.55) 0%, rgba(8,13,16,0) 18%, rgba(8,13,16,0) 78%, rgba(8,13,16,.5) 100%),
+      radial-gradient(140% 100% at 50% 50%, rgba(0,0,0,0) 55%, rgba(4,8,10,.45) 100%);
+  }
+
+  /* ---------- Navigation ---------- */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 22px clamp(16px, 4vw, 48px);
+    transition: background .8s var(--ease), padding .8s var(--ease);
+  }
+  .nav.scrolled { background: rgba(8, 13, 16, 0.55); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding-top: 14px; padding-bottom: 14px; }
+  .mark {
+    font-family: var(--serif); font-size: 1.35rem; letter-spacing: .08em;
+    text-decoration: none; color: var(--ink);
+  }
+  .nav ul { list-style: none; display: flex; gap: clamp(14px, 2.6vw, 34px); margin: 0; padding: 0; }
+  .nav a.link {
+    font-size: .78rem; letter-spacing: .16em; text-transform: uppercase;
+    text-decoration: none; color: var(--ink-soft);
+    transition: color .5s var(--ease);
+  }
+  .nav a.link:hover { color: var(--accent); }
+  @media (max-width: 720px) { .nav ul { display: none; } }
+
+  /* ---------- Layout ---------- */
+  main, footer { position: relative; z-index: 2; }
+  .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  section { padding: clamp(80px, 12vh, 140px) 0; }
+
+  .eyebrow {
+    font-size: .74rem; letter-spacing: .24em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 18px;
+  }
+  h2 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.1;
+    margin: 0 0 clamp(32px, 5vh, 56px); letter-spacing: -.005em;
+  }
+  h2 em { font-style: italic; color: var(--ink-soft); }
+
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--hair);
+    border-radius: 4px;
+    backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    min-height: 100vh; padding: 0;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .hero .wrap { padding-top: clamp(110px, 20vh, 200px); }
+  .hero h1 {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(2.7rem, 7.4vw, 6rem); line-height: 1.02;
+    margin: 0 0 26px; letter-spacing: -.012em;
+    text-shadow: 0 2px 30px rgba(0,0,0,.35);
+  }
+  .hero h1 span { display: block; color: var(--ink-soft); font-style: italic; }
+  .hero .lead {
+    max-width: 600px; font-size: clamp(1rem, 1.5vw, 1.1rem);
+    color: var(--ink-soft); margin: 0 0 34px;
+    text-shadow: 0 1px 18px rgba(0,0,0,.5);
+  }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; font-size: .86rem; color: var(--muted); }
+  .textlink {
+    text-decoration: none; color: var(--ink);
+    border-bottom: 1px solid var(--hair-strong); padding-bottom: 2px;
+    transition: border-color .6s var(--ease), color .6s var(--ease);
+  }
+  .textlink:hover { border-color: var(--accent); color: var(--accent); }
+  .scroll-cue {
+    position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%);
+    width: 1px; height: 56px; overflow: hidden; background: var(--hair);
+  }
+  .scroll-cue::after {
+    content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%;
+    background: var(--ink-soft);
+    animation: cue 3.6s var(--ease) infinite;
+  }
+  @keyframes cue { 0% { top: -40%; } 60%, 100% { top: 100%; } }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .about-grid p { margin: 0 0 1.1em; color: var(--ink-soft); font-size: 1.04rem; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; }
+  .stat { padding: 26px 24px; border-bottom: 1px solid var(--hair); }
+  .stat:nth-child(odd) { border-right: 1px solid var(--hair); }
+  .stat:nth-last-child(-n+2) { border-bottom: 0; }
+  .stat b { display: block; font-family: var(--serif); font-weight: 400; font-size: 2.3rem; line-height: 1.1; color: var(--ink); }
+  .stat span { font-size: .8rem; color: var(--muted); letter-spacing: .02em; }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Experience ---------- */
+  .roles { display: grid; gap: 22px; }
+  .role { display: grid; grid-template-columns: 200px 1fr; gap: clamp(18px, 4vw, 48px); padding: clamp(24px, 4vw, 44px); }
+  .role-meta { font-size: .82rem; color: var(--muted); letter-spacing: .04em; }
+  .role-meta .co { display: block; font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+  .role-meta .when { display: block; color: var(--ink-soft); }
+  .role h3 { font-family: var(--serif); font-weight: 500; font-size: 1.75rem; line-height: 1.2; margin: 0 0 4px; }
+  .role .project { font-family: var(--serif); font-style: italic; font-size: 1.12rem; color: var(--muted); margin: 0 0 20px; }
+  .role ul.points { list-style: none; margin: 0 0 24px; padding: 0; }
+  .role ul.points li { position: relative; padding-left: 22px; margin-bottom: 10px; color: var(--ink-soft); font-size: .95rem; }
+  .role ul.points li::before { content: ""; position: absolute; left: 0; top: .82em; width: 10px; height: 1px; background: var(--accent); opacity: .7; }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+  .tags li { font-size: .72rem; letter-spacing: .04em; color: var(--muted); padding: 3px 10px; border: 1px solid var(--hair); border-radius: 999px; }
+  @media (max-width: 760px) { .role { grid-template-columns: 1fr; } }
+
+  /* ---------- Expertise ---------- */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .skill { padding: 30px 28px 32px; transition: border-color .8s var(--ease); }
+  .skill:hover { border-color: var(--hair-strong); }
+  .skill .idx { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1rem; }
+  .skill h4 { margin: 8px 0 18px; font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2; color: var(--ink); }
+  .skill ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+  .skill li {
+    font-size: .78rem; letter-spacing: .02em; color: var(--ink-soft);
+    padding: 4px 12px; border: 1px solid var(--hair); border-radius: 999px;
+    transition: border-color .6s var(--ease), color .6s var(--ease);
+  }
+  .skill li:hover { border-color: rgba(201, 182, 142, .45); color: var(--ink); }
+  @media (max-width: 900px) { .skills { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .skills { grid-template-columns: 1fr; } }
+
+  /* ---------- Company avatars ---------- */
+  .logo {
+    display: grid; place-items: center;
+    width: 56px; height: 56px; margin-bottom: 18px;
+    border-radius: 50%;
+    background: #e9e4da;
+    box-shadow: 0 0 0 1px var(--hair), 0 0 0 6px rgba(233, 228, 218, .04);
+    overflow: hidden;
+    transition: box-shadow .8s var(--ease);
+  }
+  .logo img {
+    width: 62%; height: 62%; object-fit: contain;
+    filter: grayscale(1) sepia(.25) contrast(1.05) brightness(.8);
+    opacity: .85;
+    transition: filter 1.2s var(--ease), opacity 1.2s var(--ease);
+  }
+  .logo.round img { width: 100%; height: 100%; }
+  .logo.wide img { width: 84%; height: 84%; }
+  .role:hover .logo img, .edu:hover .logo img { filter: grayscale(.25) saturate(.7); opacity: 1; }
+  .role:hover .logo { box-shadow: 0 0 0 1px var(--hair-strong), 0 0 0 6px rgba(201, 182, 142, .08); }
+  .edu-main { display: flex; align-items: center; gap: 20px; }
+  .edu-main .logo { margin: 0; flex: none; }
+
+  /* ---------- Testimonials ---------- */
+  .voices { position: relative; overflow: hidden; padding: 6px 0;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .voices-track { display: flex; gap: 22px; width: max-content; animation: drift var(--drift, 80s) linear infinite; }
+  .voices:hover .voices-track { animation-play-state: paused; }
+  @keyframes drift { to { transform: translateX(-50%); } }
+  .voice { width: 360px; flex: none; padding: 30px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+  .voice blockquote { margin: 0; font-family: var(--serif); font-style: italic; font-size: 1.22rem; line-height: 1.5; color: var(--ink); }
+  .voice blockquote::before { content: "“"; display: block; font-size: 2.4rem; line-height: .6; color: var(--accent); margin-bottom: 8px; font-style: normal; }
+  .voice .who { display: flex; align-items: center; gap: 14px; }
+  .voice .av { width: 42px; height: 42px; border-radius: 50%; flex: none; object-fit: cover; filter: grayscale(.6); box-shadow: 0 0 0 1px var(--hair-strong); }
+  .voice .av.mono { display: grid; place-items: center; background: rgba(233,228,218,.08); font-family: var(--serif); font-size: 1.15rem; color: var(--ink-soft); }
+  .voice .name { display: block; font-size: .9rem; color: var(--ink); font-weight: 400; }
+  .voice .role-t { display: block; font-size: .78rem; color: var(--muted); }
+  @media (max-width: 600px) { .voice { width: 290px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .voices { -webkit-mask-image: none; mask-image: none; overflow-x: auto; }
+    .voices-track { animation: none; }
+  }
+
+  /* ---------- Projects ---------- */
+  .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .project-card { padding: 34px 30px 36px; transition: border-color .8s var(--ease), transform .8s var(--ease); }
+  .project-card:hover { border-color: var(--hair-strong); transform: translateY(-3px); }
+  .project-card .num { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.1rem; }
+  .project-card h3 { font-family: var(--serif); font-weight: 500; font-size: 1.6rem; line-height: 1.2; margin: 14px 0 14px; }
+  .project-card p { margin: 0; font-size: .92rem; color: var(--ink-soft); }
+  @media (max-width: 900px) { .projects { grid-template-columns: 1fr; } }
+
+  /* ---------- Education ---------- */
+  .edu { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px 32px; padding: clamp(26px, 4vw, 40px); }
+  .edu h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: 1.6rem; }
+  .edu p { margin: 0; color: var(--ink-soft); }
+  .edu .when { color: var(--muted); font-size: .86rem; letter-spacing: .04em; }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; padding-bottom: clamp(100px, 16vh, 180px); }
+  .contact h2 { margin-bottom: 22px; }
+  .contact p { color: var(--ink-soft); max-width: 520px; margin: 0 auto 40px; }
+  .contact .links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 40px; font-size: 1.02rem; }
+  footer { border-top: 1px solid var(--hair); padding: 28px 0 36px; font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  /* ---------- Gentle reveal ---------- */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity 1.4s var(--ease), transform 1.4s var(--ease); }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .scroll-cue::after { animation: none; top: 30%; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="mark" href="#top" aria-label="Back to top">L · H</a>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a class="link" href="#about">About</a></li>
+      <li><a class="link" href="#experience">Experience</a></li>
+      <li><a class="link" href="#expertise">Expertise</a></li>
+      <li><a class="link" href="#projects">Projects</a></li>
+      <li><a class="link" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <p class="eyebrow reveal">Senior Software Engineer &nbsp;·&nbsp; Senior AI Engineer</p>
+      <h1 class="reveal">Larry Qujardo<span>Honrada</span></h1>
+      <p class="lead reveal">
+        Thirteen years building production ML platforms, full-stack applications and
+        LLM-powered automation — transformer-based retrieval, tool-connected AI workflows,
+        parallel model inference and reliable RAG evaluation.
+      </p>
+      <div class="meta reveal">
+        <span>Mabalacat City, Pampanga, Philippines</span>
+        <a class="textlink" href="#experience">View experience</a>
+        <a class="textlink" href="mailto:honradalarry7@gmail.com">Get in touch</a>
+      </div>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <p class="eyebrow reveal">About</p>
+      <h2 class="reveal">Grounded AI, built to be <em>trusted in production.</em></h2>
+      <div class="about-grid">
+        <div class="reveal">
+          <p>
+            I'm a Senior Software Engineer and AI Engineer with 13 years building production ML platforms,
+            full-stack applications and LLM-powered automation.
+          </p>
+          <p>
+            My focus is transformer-based retrieval, tool-connected AI workflows, parallel model inference
+            and reliable RAG evaluation — systems that surface their sources for human inspection rather
+            than treating model output as authoritative.
+          </p>
+          <p>
+            I work hands-on across Python, Java, Node.js, React/TypeScript, PyTorch/TensorFlow and AWS/Azure,
+            and lead technical delivery, code reviews and teams of four to six engineers.
+          </p>
+        </div>
+        <div class="stats panel reveal">
+          <div class="stat"><b>13</b><span>years in software &amp; ML</span></div>
+          <div class="stat"><b>1M+</b><span>document vectors indexed</span></div>
+          <div class="stat"><b>~38 ms</b><span>vector-retrieval benchmark</span></div>
+          <div class="stat"><b>4–6</b><span>engineers led</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience">
+    <div class="wrap">
+      <p class="eyebrow reveal">Experience</p>
+      <h2 class="reveal">Thirteen years, <em>three chapters.</em></h2>
+
+      <div class="roles">
+        <article class="role panel reveal">
+          <div class="role-meta">
+            <a class="logo wide" href="https://www.luxoft.com/" target="_blank" rel="noopener" aria-label="Luxoft website"><img src="assets/luxoft.png" alt="Luxoft logo" width="56" height="56"></a>
+            <span class="co">Luxoft</span>
+            <span class="when">Dec 2022 — Present</span>
+            <span>Remote</span>
+          </div>
+          <div>
+            <h3>Senior AI Engineer</h3>
+            <p class="project">Generative AI Document Intelligence Platform</p>
+            <ul class="points">
+              <li>Led a production insurance document-intelligence platform combining grounded Q&amp;A, document search and analyst review across large policy collections; reported manual analysis time fell from hours to seconds.</li>
+              <li>Designed transformer-based retrieval with Hugging Face/SentenceTransformers, LangChain and LlamaIndex — parsing, contextual chunking, BM25, vector search and reranking before passing cited evidence to LLM services.</li>
+              <li>Integrated OpenAI/Azure OpenAI for question answering and summarization, refining prompts and context against answer relevance, source grounding and analyst feedback.</li>
+              <li>Engineered agentic, tool-connected document workflows that sequenced retrieval and metadata API calls before response generation, surfacing source references for human inspection.</li>
+              <li>Optimized FAISS, Pinecone and OpenSearch indexes for more than one million document vectors, reaching a reported ~38 ms vector-retrieval benchmark.</li>
+              <li>Developed FastAPI and Node.js (Express.js/NestJS) services for ingestion, search and chat on PostgreSQL, Redis and GraphQL, secured with OAuth 2.0, JWT and RBAC.</li>
+              <li>Built React/Next.js and TypeScript analyst interfaces for chat, cited sources, review feedback and processing status using TanStack Query and WebSockets.</li>
+              <li>Orchestrated ingestion and model workflows with Python/Airflow — validation, retries, idempotent jobs — plus Django admin tools and MLflow tracking, versioning and monitoring.</li>
+              <li>Led 4–6 engineers through architecture reviews, Jest/Playwright testing and GitHub Actions releases; deployed Docker/Kubernetes/Terraform services on AWS and Azure.</li>
+            </ul>
+            <ul class="tags">
+              <li>Python</li><li>TypeScript</li><li>FastAPI</li><li>NestJS</li><li>Next.js</li><li>PostgreSQL</li><li>Redis</li><li>Azure OpenAI</li><li>LangChain</li><li>LlamaIndex</li><li>Pinecone</li><li>FAISS</li><li>Kubernetes</li><li>Terraform</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role panel reveal">
+          <div class="role-meta">
+            <a class="logo" href="https://www.dataminr.com/" target="_blank" rel="noopener" aria-label="Dataminr website"><img src="assets/dataminr.png" alt="Dataminr logo" width="56" height="56"></a>
+            <span class="co">Dataminr</span>
+            <span class="when">Aug 2017 — Nov 2022</span>
+            <span>Remote</span>
+          </div>
+          <div>
+            <h3>ML Platform Engineer</h3>
+            <p class="project">Real-Time Event Intelligence &amp; Distributed ML Platform</p>
+            <ul class="points">
+              <li>Built distributed ML infrastructure linking large-scale text, image and sensor streams with feature pipelines, classification services and automated event alerts.</li>
+              <li>Integrated PyTorch/TensorFlow and classical model inference with FastAPI and Flask serving layers, exposing batch and parallel predictions to downstream services.</li>
+              <li>Designed parallel multi-model inference pipelines for time-sensitive classification and alert routing, with reported sub-second inference in production.</li>
+              <li>Developed real-time feature pipelines across Kafka, Spark and Flink, monitoring latency, throughput and processing failures to guide improvements.</li>
+              <li>Implemented Java/Spring Boot and Go ingestion services using Spring WebFlux and Kafka Streams for asynchronous enrichment, routing and backpressure control.</li>
+              <li>Increased streaming throughput by approximately 30% through Kafka partitioning, Spark/Flink tuning and batching.</li>
+              <li>Built React/TypeScript operational dashboards and extended Prometheus, Grafana, ELK and tracing, reducing reported incident detection time by ~50%.</li>
+              <li>Automated model delivery with Docker, Kubernetes, Terraform, GitLab CI, ArgoCD and Jenkins, cutting deployment lead time from weeks to under one week.</li>
+            </ul>
+            <ul class="tags">
+              <li>Python</li><li>Java</li><li>Spring WebFlux</li><li>Go</li><li>Kafka</li><li>Spark</li><li>Flink</li><li>PyTorch</li><li>TensorFlow</li><li>React</li><li>Prometheus</li><li>Grafana</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="role panel reveal">
+          <div class="role-meta">
+            <a class="logo" href="https://www.accenture.com/" target="_blank" rel="noopener" aria-label="Accenture website"><img src="assets/accenture.png" alt="Accenture logo" width="56" height="56"></a>
+            <span class="co">Accenture</span>
+            <span class="when">Sep 2013 — Jul 2017</span>
+            <span>Remote</span>
+          </div>
+          <div>
+            <h3>AI Engineer</h3>
+            <p class="project">Telecom Customer Intelligence &amp; Predictive Analytics Platform</p>
+            <ul class="points">
+              <li>Developed telecom churn-prediction models using logistic regression, random forests and gradient boosting to identify at-risk customers and support retention strategies.</li>
+              <li>Engineered Python ETL, feature-engineering and batch-scoring pipelines for CRM and billing data, evaluated with ROC-AUC, precision and recall across millions of subscriber records.</li>
+              <li>Delivered Java Spring and C#/ASP.NET REST services with Angular dashboards for customer accounts and campaign analytics.</li>
+              <li>Built PHP/Laravel and MySQL reporting modules, optimized SQL Server/Entity Framework queries and used Azure Service Bus for asynchronous campaign workflows.</li>
+              <li>Supported TeamCity builds, integration testing and QA troubleshooting across enterprise reporting and customer-data applications.</li>
+            </ul>
+            <ul class="tags">
+              <li>Python</li><li>SQL</li><li>Java Spring</li><li>C#</li><li>ASP.NET</li><li>Angular</li><li>Laravel</li><li>SQL Server</li><li>Azure Service Bus</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section id="expertise">
+    <div class="wrap">
+      <p class="eyebrow reveal">Expertise</p>
+      <h2 class="reveal">The tools, <em>held lightly.</em></h2>
+      <div class="skills">
+        <div class="skill panel reveal">
+          <span class="idx">01</span><h4>Machine Learning &amp; AI</h4>
+          <ul><li>Machine Learning</li><li>Deep Learning</li><li>NLP</li><li>LLMs</li><li>RAG</li><li>Semantic Search</li><li>Embeddings</li><li>Model Evaluation</li><li>Model Optimization</li></ul>
+        </div>
+        <div class="skill panel reveal">
+          <span class="idx">02</span><h4>Frameworks &amp; Libraries</h4>
+          <ul><li>PyTorch</li><li>TensorFlow</li><li>scikit-learn</li><li>Hugging Face Transformers</li><li>SentenceTransformers</li><li>LangChain</li><li>LlamaIndex</li></ul>
+        </div>
+        <div class="skill panel reveal">
+          <span class="idx">03</span><h4>LLM &amp; GenAI Stack</h4>
+          <ul><li>OpenAI</li><li>Azure OpenAI</li><li>Prompt Engineering</li><li>Context Optimization</li><li>Reranking</li><li>Vector Search</li><li>Hallucination Mitigation</li><li>Retrieval-Based Reasoning</li></ul>
+        </div>
+        <div class="skill panel reveal">
+          <span class="idx">04</span><h4>Data, Search &amp; Storage</h4>
+          <ul><li>PostgreSQL</li><li>NoSQL</li><li>Redis</li><li>AWS S3</li><li>Azure Blob Storage</li><li>FAISS</li><li>Pinecone</li><li>OpenSearch</li><li>Approximate Nearest Neighbor</li></ul>
+        </div>
+        <div class="skill panel reveal">
+          <span class="idx">05</span><h4>Backend &amp; Infrastructure</h4>
+          <ul><li>FastAPI</li><li>Node.js</li><li>REST APIs</li><li>Microservices</li><li>Distributed Systems</li><li>AWS</li><li>Azure</li><li>Docker</li><li>Kubernetes</li><li>High Availability</li></ul>
+        </div>
+        <div class="skill panel reveal">
+          <span class="idx">06</span><h4>MLOps &amp; Observability</h4>
+          <ul><li>MLflow</li><li>CI/CD</li><li>Model Deployment</li><li>Model Serving</li><li>Experiment Tracking</li><li>Model Monitoring</li><li>Prometheus</li><li>Grafana</li><li>ELK Stack</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="wrap">
+      <p class="eyebrow reveal">Selected Projects</p>
+      <h2 class="reveal">AI &amp; automation, <em>quietly at work.</em></h2>
+      <div class="projects">
+        <article class="project-card panel reveal">
+          <span class="num">01</span>
+          <h3>Voice AI Agent</h3>
+          <p>A retrieval-grounded assistant for inquiries and appointment scheduling, combining conversational context with API-connected actions and a clear separation between generated answers and backend operations.</p>
+        </article>
+        <article class="project-card panel reveal">
+          <span class="num">02</span>
+          <h3>AI Workflow Automation</h3>
+          <p>n8n orchestration of AI-service calls and external REST APIs in multi-step business workflows — validated data between stages, branching on outcomes and recovering from processing failures.</p>
+        </article>
+        <article class="project-card panel reveal">
+          <span class="num">03</span>
+          <h3>AI Image Generation</h3>
+          <p>Prompt-driven content workflows with review and refinement of model outputs; reported content production time decreased by approximately 70%.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials: hidden until real quotes are added to TESTIMONIALS below -->
+  <section id="voices" hidden>
+    <div class="wrap">
+      <p class="eyebrow reveal">What People Are Saying</p>
+      <h2 class="reveal">Words from <em>those I've worked with.</em></h2>
+    </div>
+    <div class="voices reveal" aria-label="Testimonials">
+      <div class="voices-track" id="voices-track"></div>
+    </div>
+  </section>
+
+  <!-- Education -->
+  <section id="education" style="padding-top:0">
+    <div class="wrap">
+      <p class="eyebrow reveal">Education</p>
+      <div class="edu panel reveal">
+        <div class="edu-main">
+          <a class="logo round" href="https://up.edu.ph/" target="_blank" rel="noopener" aria-label="University of the Philippines website"><img src="assets/up.png" alt="University of the Philippines seal" width="56" height="56"></a>
+          <div>
+            <h3>University of the Philippines</h3>
+            <p>Bachelor of Science in Computer Science</p>
+          </div>
+        </div>
+        <span class="when">Aug 2008 — Apr 2013</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="eyebrow reveal">Contact</p>
+      <h2 class="reveal">Let's talk, <em>calmly.</em></h2>
+      <p class="reveal">For roles, collaborations or a conversation about production AI systems, reach out by email or LinkedIn.</p>
+      <div class="links reveal">
+        <a class="textlink" href="mailto:honradalarry7@gmail.com">honradalarry7@gmail.com</a>
+        <a class="textlink" href="https://www.linkedin.com/in/larry-honrada-744b61401" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Larry Qujardo Honrada</span>
+    <span>Mabalacat City, Pampanga · Working remotely</span>
+  </div>
+</footer>
+
+<!-- Testimonials data — add only real, attributable quotes (e.g. from LinkedIn recommendations). -->
+<script>
+  var TESTIMONIALS = [
+    // {
+    //   quote: "Exact words of the recommendation.",
+    //   name: "Full Name",
+    //   role: "Engineering Manager · Luxoft",
+    //   avatar: "assets/people/full-name.jpg"   // optional; initials are shown if omitted
+    // },
+  ];
+
+  (function () {
+    if (!TESTIMONIALS.length) return;
+    var section = document.getElementById('voices');
+    var track = document.getElementById('voices-track');
+    function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+    function card(t, dup) {
+      var initials = (t.name || '').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase();
+      var av = t.avatar
+        ? '<img class="av" src="' + esc(t.avatar) + '" alt="" loading="lazy">'
+        : '<span class="av mono" aria-hidden="true">' + esc(initials) + '</span>';
+      return '<figure class="voice panel"' + (dup ? ' aria-hidden="true"' : '') + '>' +
+        '<blockquote>' + esc(t.quote) + '</blockquote>' +
+        '<figcaption class="who">' + av + '<span><span class="name">' + esc(t.name) + '</span>' +
+        '<span class="role-t">' + esc(t.role) + '</span></span></figcaption></figure>';
+    }
+    // Two identical runs make the slow drift loop seamlessly.
+    var once = TESTIMONIALS.map(function (t) { return card(t, false); }).join('');
+    var again = TESTIMONIALS.map(function (t) { return card(t, true); }).join('');
+    track.innerHTML = once + again;
+    track.style.setProperty('--drift', Math.max(40, TESTIMONIALS.length * 14) + 's');
+    section.hidden = false;
+  })();
+</script>
+
+<!-- Page behaviour (works even without WebGL) -->
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (e) { io.observe(e); });
+
+    var nav = document.getElementById('nav');
+    function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+<!-- 3D water + falling leaves -->
+<script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+(function init() {
+  const canvas = document.getElementById('scene');
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  } catch (e) {
+    return; // CSS background remains as a calm fallback
+  }
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setSize(innerWidth, innerHeight, false);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1500);
+
+  // ---------- Palette: dusk mist ----------
+  const PAL = {
+    zenith:  new THREE.Color('#111a21'),
+    horizon: new THREE.Color('#58646a'),
+    glow:    new THREE.Color('#c8b795'),
+    deep:    new THREE.Color('#121e24'),
+  };
+  const sunDir = new THREE.Vector3(0.22, 0.075, -1).normalize();
+
+  const SKY_GLSL = /* glsl */`
+    uniform vec3 uZenith;
+    uniform vec3 uHorizon;
+    uniform vec3 uGlow;
+    uniform vec3 uSun;
+    vec3 skyColor(vec3 d) {
+      d = normalize(d);
+      float h = clamp(d.y, 0.0, 1.0);
+      vec3 c = mix(uHorizon, uZenith, pow(h, 0.5));
+      float s = max(dot(d, uSun), 0.0);
+      c += uGlow * (pow(s, 5.0) * 0.20 + pow(s, 60.0) * 0.30 + pow(s, 1400.0) * 0.45);
+      return c;
+    }
+  `;
+  const skyUniforms = {
+    uZenith: { value: PAL.zenith }, uHorizon: { value: PAL.horizon },
+    uGlow: { value: PAL.glow }, uSun: { value: sunDir },
+  };
+
+  // ---------- Sky dome ----------
+  const sky = new THREE.Mesh(
+    new THREE.SphereGeometry(600, 32, 16),
+    new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide,
+      depthWrite: false,
+      vertexShader: /* glsl */`
+        varying vec3 vDir;
+        void main() {
+          vDir = position;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }`,
+      fragmentShader: SKY_GLSL + /* glsl */`
+        varying vec3 vDir;
+        void main() {
+          vec3 d = normalize(vDir);
+          d.y = max(d.y, 0.0);
+          gl_FragColor = vec4(skyColor(d), 1.0);
+          #include <colorspace_fragment>
+        }`,
+    })
+  );
+  sky.renderOrder = -1;
+  sky.frustumCulled = false;
+  scene.add(sky);
+
+  // ---------- Ripple simulation (GPU height field) ----------
+  const SIM_RES = 512;
+  const SIM_SIZE = 30;                       // world units covered by the simulation
+  const SIM_CENTER = new THREE.Vector2(0, -4);
+  const rtOpts = {
+    type: THREE.HalfFloatType, format: THREE.RGBAFormat,
+    minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter,
+    wrapS: THREE.ClampToEdgeWrapping, wrapT: THREE.ClampToEdgeWrapping,
+    depthBuffer: false, stencilBuffer: false,
+  };
+  let simA = new THREE.WebGLRenderTarget(SIM_RES, SIM_RES, rtOpts);
+  let simB = new THREE.WebGLRenderTarget(SIM_RES, SIM_RES, rtOpts);
+  const simScene = new THREE.Scene();
+  const simCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+  quad.frustumCulled = false;
+  simScene.add(quad);
+
+  const simVert = /* glsl */`
+    varying vec2 vUv;
+    void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
+
+  const MAX_DROPS = 8;
+  const dropMat = new THREE.ShaderMaterial({
+    uniforms: {
+      uTex: { value: null },
+      uDrops: { value: Array.from({ length: MAX_DROPS }, () => new THREE.Vector4()) },
+      uCount: { value: 0 },
+    },
+    vertexShader: simVert,
+    fragmentShader: /* glsl */`
+      uniform sampler2D uTex;
+      uniform vec4 uDrops[${MAX_DROPS}];
+      uniform int uCount;
+      varying vec2 vUv;
+      void main() {
+        vec4 info = texture2D(uTex, vUv);
+        for (int i = 0; i < ${MAX_DROPS}; i++) {
+          if (i >= uCount) break;
+          vec4 d = uDrops[i];
+          float k = max(0.0, 1.0 - length(d.xy - vUv) / d.z);
+          k = 0.5 - cos(k * 3.14159265) * 0.5;
+          info.r -= k * d.w;
+        }
+        gl_FragColor = info;
+      }`,
+  });
+
+  const updateMat = new THREE.ShaderMaterial({
+    uniforms: { uTex: { value: null }, uDelta: { value: new THREE.Vector2(1 / SIM_RES, 1 / SIM_RES) } },
+    vertexShader: simVert,
+    fragmentShader: /* glsl */`
+      uniform sampler2D uTex;
+      uniform vec2 uDelta;
+      varying vec2 vUv;
+      void main() {
+        vec4 info = texture2D(uTex, vUv);
+        vec2 dx = vec2(uDelta.x, 0.0);
+        vec2 dy = vec2(0.0, uDelta.y);
+        float avg = (
+          texture2D(uTex, vUv - dx).r + texture2D(uTex, vUv + dx).r +
+          texture2D(uTex, vUv - dy).r + texture2D(uTex, vUv + dy).r
+        ) * 0.25;
+        info.g += (avg - info.r) * 1.15;
+        info.g *= 0.993;
+        info.r += info.g;
+        info.r *= 0.9985;
+        gl_FragColor = info;
+      }`,
+  });
+
+  function simPass(mat) {
+    mat.uniforms.uTex.value = simA.texture;
+    quad.material = mat;
+    renderer.setRenderTarget(simB);
+    renderer.render(simScene, simCam);
+    const t = simA; simA = simB; simB = t;
+  }
+  renderer.setClearColor(0x000000, 0);
+  for (const rt of [simA, simB]) { renderer.setRenderTarget(rt); renderer.clear(); }
+  renderer.setRenderTarget(null);
+
+  const pendingDrops = [];
+  function addDrop(x, z, radius, strength) {
+    if (pendingDrops.length > 40) return;
+    pendingDrops.push([
+      (x - SIM_CENTER.x) / SIM_SIZE + 0.5,
+      (z - SIM_CENTER.y) / SIM_SIZE + 0.5,
+      radius / SIM_SIZE,
+      strength,
+    ]);
+  }
+  function flushDrops() {
+    while (pendingDrops.length) {
+      const batch = pendingDrops.splice(0, MAX_DROPS);
+      batch.forEach((d, i) => dropMat.uniforms.uDrops.value[i].set(d[0], d[1], d[2], d[3]));
+      dropMat.uniforms.uCount.value = batch.length;
+      simPass(dropMat);
+    }
+  }
+
+  // ---------- Water surface ----------
+  const waterMat = new THREE.ShaderMaterial({
+    uniforms: {
+      ...skyUniforms,
+      uDeep: { value: PAL.deep },
+      uSim: { value: simA.texture },
+      uSimCenter: { value: SIM_CENTER },
+      uSimSize: { value: SIM_SIZE },
+      uTexel: { value: 1 / SIM_RES },
+      uRipple: { value: 3.6 },
+      uTime: { value: 0 },
+    },
+    vertexShader: /* glsl */`
+      varying vec3 vWorld;
+      void main() {
+        vec4 w = modelMatrix * vec4(position, 1.0);
+        vWorld = w.xyz;
+        gl_Position = projectionMatrix * viewMatrix * w;
+      }`,
+    fragmentShader: SKY_GLSL + /* glsl */`
+      uniform vec3 uDeep;
+      uniform sampler2D uSim;
+      uniform vec2 uSimCenter;
+      uniform float uSimSize;
+      uniform float uTexel;
+      uniform float uRipple;
+      uniform float uTime;
+      varying vec3 vWorld;
+
+      vec2 wave(vec2 p, vec2 dir, float k, float a, float w, float t) {
+        dir = normalize(dir);
+        return a * k * dir * cos(dot(dir, p) * k + t * w);
+      }
+      vec2 baseGrad(vec2 p, float t) {
+        vec2 g = vec2(0.0);
+        g += wave(p, vec2( 0.8,  0.6), 0.55, 0.050, 0.55, t);
+        g += wave(p, vec2(-0.5,  0.9), 1.30, 0.020, 0.90, t);
+        g += wave(p, vec2( 0.2, -1.0), 2.70, 0.008, 1.30, t);
+        g += wave(p, vec2(-0.9, -0.3), 4.90, 0.004, 1.80, t);
+        g += wave(p, vec2( 1.0, -0.2), 8.30, 0.0018, 2.40, t);
+        return g;
+      }
+
+      void main() {
+        vec2 p = vWorld.xz;
+        vec3 toCam = cameraPosition - vWorld;
+        float dist = length(toCam);
+        vec3 V = toCam / dist;
+
+        vec2 g = baseGrad(p, uTime) / (1.0 + dist * 0.04);
+
+        vec2 uv = (p - uSimCenter) / uSimSize + 0.5;
+        vec2 e = smoothstep(vec2(0.0), vec2(0.12), uv) * (1.0 - smoothstep(vec2(0.88), vec2(1.0), uv));
+        float edge = e.x * e.y;
+        float hL = texture2D(uSim, uv - vec2(uTexel, 0.0)).r;
+        float hR = texture2D(uSim, uv + vec2(uTexel, 0.0)).r;
+        float hD = texture2D(uSim, uv - vec2(0.0, uTexel)).r;
+        float hU = texture2D(uSim, uv + vec2(0.0, uTexel)).r;
+        g += vec2(hR - hL, hU - hD) * uRipple * edge;
+
+        vec3 n = normalize(vec3(-g.x, 1.0, -g.y));
+
+        vec3 R = reflect(-V, n);
+        R.y = abs(R.y);
+        float ndv = clamp(dot(n, V), 0.0, 1.0);
+        float fres = 0.025 + 0.975 * pow(1.0 - ndv, 5.0);
+        vec3 col = mix(uDeep, skyColor(R), fres);
+
+        // soft light catching the ripple slopes
+        float tilt = clamp(1.0 - n.y, 0.0, 1.0);
+        col += uHorizon * tilt * 4.0;
+        col += uGlow * dot(n.xz, normalize(uSun.xz)) * 0.05;
+
+        // low sun glint
+        vec3 H = normalize(uSun + V);
+        col += uGlow * pow(max(dot(n, H), 0.0), 420.0) * 1.1;
+
+        // melt into the horizon
+        vec3 hd = normalize(vec3(-V.x, 0.0, -V.z));
+        col = mix(col, skyColor(hd), smoothstep(30.0, 260.0, dist));
+
+        gl_FragColor = vec4(max(col, 0.0), 1.0);
+        #include <colorspace_fragment>
+      }`,
+  });
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(1200, 1200).rotateX(-Math.PI / 2), waterMat);
+  water.frustumCulled = false;
+  scene.add(water);
+
+  // ---------- Light ----------
+  scene.add(new THREE.HemisphereLight('#aab5b9', '#6a6258', 2.1));
+  const key = new THREE.DirectionalLight('#ecdcc0', 1.9);
+  key.position.set(4, 9, 5);
+  scene.add(key);
+
+  // ---------- Leaves ----------
+  function leafTexture() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 256;
+    const g = c.getContext('2d');
+    g.translate(64, 0);
+    const grad = g.createLinearGradient(-52, 0, 52, 0);
+    grad.addColorStop(0, '#c9c9c9'); grad.addColorStop(0.5, '#ffffff'); grad.addColorStop(1, '#d2d2d2');
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(0, 6);
+    g.bezierCurveTo(54, 52, 58, 150, 0, 212);
+    g.bezierCurveTo(-58, 150, -54, 52, 0, 6);
+    g.fill();
+    g.strokeStyle = '#9c9c9c'; g.lineWidth = 3;
+    g.beginPath(); g.moveTo(0, 200); g.lineTo(1, 252); g.stroke();
+    g.strokeStyle = 'rgba(110,110,110,0.55)'; g.lineWidth = 2.2;
+    g.beginPath(); g.moveTo(0, 14); g.lineTo(0, 210); g.stroke();
+    g.lineWidth = 1.2; g.strokeStyle = 'rgba(110,110,110,0.32)';
+    for (let i = 0; i < 7; i++) {
+      const y = 48 + i * 22;
+      const len = 32 - Math.abs(i - 3) * 3.5;
+      for (const s of [1, -1]) {
+        g.beginPath(); g.moveTo(0, y + 16);
+        g.quadraticCurveTo(s * len * 0.5, y + 8, s * len, y - 6);
+        g.stroke();
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = 4;
+    return tex;
+  }
+
+  const leafGeo = new THREE.PlaneGeometry(0.5, 1, 6, 10);
+  {
+    const pos = leafGeo.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), y = pos.getY(i);
+      // gently cupped, tip lifting
+      pos.setZ(i, Math.pow(x / 0.25, 2) * 0.05 + Math.pow(y + 0.5, 2) * 0.05);
+    }
+    leafGeo.rotateX(-Math.PI / 2);
+    leafGeo.computeVertexNormals();
+  }
+  const leafMat = new THREE.MeshStandardMaterial({
+    map: leafTexture(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.8, metalness: 0,
+  });
+
+  const COUNT = reduceMotion ? 10 : (innerWidth < 700 ? 18 : 30);
+  const leafMesh = new THREE.InstancedMesh(leafGeo, leafMat, COUNT);
+  leafMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+  leafMesh.frustumCulled = false;
+  scene.add(leafMesh);
+
+  const tones = ['#8a6a4b', '#9b7c56', '#7b5a45', '#6e6a4d', '#a48862', '#855641', '#77704f'];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const leaves = [];
+
+  function spawn(l, initial) {
+    l.pos.set(rnd(-9, 9), initial ? rnd(1.5, 13) : rnd(9, 13), rnd(-15, 5));
+    l.state = 0;
+    l.t = rnd(0, 20);
+    l.fall = rnd(0.42, 0.7);
+    l.amp = rnd(0.35, 0.8);
+    l.freq = rnd(0.9, 1.5);
+    l.phase = rnd(0, Math.PI * 2);
+    l.zMix = rnd(-0.4, 0.4);
+    l.yaw = rnd(0, Math.PI * 2);
+    l.spin = rnd(-0.6, 0.6);
+    l.tilt = rnd(0.6, 1.0);
+    l.basePitch = rnd(-0.3, 0.3);
+    l.size = rnd(0.6, 0.9);
+    l.floatT = 0;
+    l.floatDur = rnd(10, 20);
+    l.pitch = 0; l.roll = 0;
+    if (initial && Math.random() < 0.35) {
+      l.state = 1;
+      l.pos.y = 0.015;
+      l.floatT = rnd(0, l.floatDur * 0.8);
+    }
+  }
+
+  const col = new THREE.Color();
+  for (let i = 0; i < COUNT; i++) {
+    const l = { pos: new THREE.Vector3() };
+    spawn(l, true);
+    leaves.push(l);
+    col.set(tones[i % tones.length]).offsetHSL(0, rnd(-0.03, 0.02), rnd(-0.04, 0.03));
+    leafMesh.setColorAt(i, col);
+  }
+  leafMesh.instanceColor.needsUpdate = true;
+
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), eul = new THREE.Euler(), sc = new THREE.Vector3();
+
+  function updateLeaves(dt, time) {
+    const windX = 0.12 + Math.sin(time * 0.07) * 0.1;
+    const windZ = 0.04 + Math.sin(time * 0.05 + 1.3) * 0.05;
+    for (let i = 0; i < COUNT; i++) {
+      const l = leaves[i];
+      if (l.state === 0) {
+        l.t += dt;
+        const a = l.t * l.freq + l.phase;
+        const s = Math.sin(a), c = Math.cos(a);
+        l.pos.x += (c * l.amp * l.freq + windX) * dt;
+        l.pos.z += (c * l.amp * l.freq * l.zMix + windZ) * dt;
+        l.pos.y -= l.fall * (0.6 + 0.4 * Math.abs(s)) * dt;
+        l.roll = -c * 0.75 * l.tilt;
+        l.pitch = l.basePitch + s * 0.35 * l.tilt;
+        l.yaw += l.spin * dt;
+        if (l.pos.y <= 0.02) {
+          l.state = 1;
+          l.pos.y = 0.015;
+          addDrop(l.pos.x, l.pos.z, 0.3 + l.size * 0.25, rnd(0.32, 0.5));
+        }
+      } else {
+        l.floatT += dt;
+        const k = 1 - Math.exp(-dt * 3);
+        l.pitch += (Math.sin(time * 1.1 + l.phase) * 0.03 - l.pitch) * k;
+        l.roll += (Math.cos(time * 0.9 + l.phase) * 0.03 - l.roll) * k;
+        l.yaw += l.spin * 0.1 * dt;
+        l.pos.x += windX * 0.25 * dt;
+        l.pos.z += windZ * 0.25 * dt;
+        if (l.floatT < l.floatDur) {
+          l.pos.y = 0.015 + Math.sin(time * 1.2 + l.phase) * 0.005;
+        } else {
+          l.pos.y -= 0.035 * dt;           // slowly slips beneath the surface
+          if (l.pos.y < -0.35) spawn(l, false);
+        }
+      }
+      eul.set(l.pitch, l.yaw, l.roll, 'YXZ');
+      q.setFromEuler(eul);
+      sc.setScalar(l.size);
+      m4.compose(l.pos, q, sc);
+      leafMesh.setMatrixAt(i, m4);
+    }
+    leafMesh.instanceMatrix.needsUpdate = true;
+  }
+
+  // ---------- A duck, swimming quietly in the distance ----------
+  scene.fog = new THREE.Fog(PAL.horizon, 18, 125);
+
+  function buildDuck(mat) {
+    const g = new THREE.Group();
+    // body: a soft ellipsoid with a raised, tapering tail
+    const bodyGeo = new THREE.SphereGeometry(0.5, 28, 18);
+    const bp = bodyGeo.attributes.position;
+    for (let i = 0; i < bp.count; i++) {
+      let x = bp.getX(i), y = bp.getY(i) * 0.42, z = bp.getZ(i) * 0.4;
+      if (x < -0.18) {
+        const t = (-x - 0.18) / 0.32;
+        y += t * t * 0.16;
+        z *= 1 - t * 0.55;
+      }
+      if (x > 0.25) z *= 1 - (x - 0.25) * 0.5;
+      bp.setXYZ(i, x, y, z);
+    }
+    bodyGeo.computeVertexNormals();
+    const body = new THREE.Mesh(bodyGeo, mat);
+    body.position.y = 0.07;
+    g.add(body);
+    // neck + head, grouped so the head can nod
+    const head = new THREE.Group();
+    head.position.set(0.3, 0.17, 0);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.11, 0.3, 12), mat);
+    neck.position.set(0.03, 0.12, 0);
+    neck.rotation.z = -0.22;
+    head.add(neck);
+    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.12, 18, 14), mat);
+    skull.scale.set(1.2, 0.95, 0.88);
+    skull.position.set(0.08, 0.3, 0);
+    head.add(skull);
+    const billGeo = new THREE.SphereGeometry(0.1, 14, 8);
+    billGeo.scale(1.1, 0.24, 0.5);
+    const bill = new THREE.Mesh(billGeo, mat);
+    bill.position.set(0.23, 0.265, 0);
+    bill.rotation.z = -0.12;
+    head.add(bill);
+    g.add(head);
+    g.userData.head = head;
+    return g;
+  }
+
+  const duckMat = new THREE.MeshStandardMaterial({ color: '#34393b', roughness: 0.9, fog: true, transparent: true });
+  const reflMat = new THREE.MeshBasicMaterial({
+    color: '#0d1114', side: THREE.DoubleSide, fog: true,
+    transparent: true, opacity: 0.4, depthWrite: false, depthTest: false,
+  });
+  const reflTime = { value: 0 };
+  // break the mirrored image into soft, shimmering bands that dissolve with depth
+  reflMat.onBeforeCompile = (sh) => {
+    sh.uniforms.uT = reflTime;
+    sh.vertexShader = sh.vertexShader
+      .replace('#include <common>', `#include <common>
+uniform float uT;
+varying float vWY;`)
+      .replace('#include <project_vertex>', `
+        vec4 wp = modelMatrix * vec4(transformed, 1.0);
+        wp.x += sin(wp.y * 3.2 + uT * 1.6) * 0.12 * clamp(-wp.y * 0.25, 0.0, 1.0);
+        vWY = wp.y;
+        vec4 mvPosition = viewMatrix * wp;
+        gl_Position = projectionMatrix * mvPosition;`);
+    sh.fragmentShader = sh.fragmentShader
+      .replace('#include <common>', `#include <common>
+uniform float uT;
+varying float vWY;`)
+      .replace('#include <opaque_fragment>', `
+        float depthFade = smoothstep(-6.5, -0.2, vWY);
+        float bands = 0.55 + 0.45 * sin(vWY * 9.0 - uT * 2.2);
+        diffuseColor.a *= depthFade * bands;
+        #include <opaque_fragment>`);
+  };
+  // A little family: two adults and a duckling, paddling away into the mist.
+  const FAMILY = [
+    { scale: 1.9, f: 0.0,  s: 0.0,  phase: 0.0 },               // leading adult
+    { scale: 1.0, f: -1.5, s: -2.0, phase: 1.7, baby: true },  // duckling, close behind
+    { scale: 1.75, f: -6.2, s: -0.4, phase: 3.1 },               // second adult
+  ];
+  for (const d of FAMILY) {
+    d.mesh = buildDuck(duckMat);
+    d.refl = buildDuck(reflMat);
+    d.refl.renderOrder = 2;
+    if (d.baby) {
+      for (const g of [d.mesh, d.refl]) {
+        g.userData.head.scale.setScalar(1.3);              // babies are mostly head
+        g.userData.head.position.set(0.24, 0.1, 0);
+      }
+    }
+    scene.add(d.mesh, d.refl);
+  }
+
+  const swim = {
+    start: new THREE.Vector3(9, 0, -38),
+    dir: new THREE.Vector3(0.75, 0, -0.66).normalize(),
+    speed: 0.2,
+    length: 70,          // by then they have dissolved into the haze
+    s: 6,
+  };
+  const side = new THREE.Vector3(-swim.dir.z, 0, swim.dir.x);
+  const heading = Math.atan2(-swim.dir.z, swim.dir.x);
+  const tmp = new THREE.Vector3();
+
+  function updateDuck(dt, time) {
+    swim.s += swim.speed * dt;
+    if (swim.s > swim.length) swim.s = 0;
+    const fade = THREE.MathUtils.smoothstep(swim.s, 0, 5) * (1 - THREE.MathUtils.smoothstep(swim.s, swim.length - 8, swim.length));
+    duckMat.opacity = fade;
+    reflMat.opacity = 0.4 * fade;
+    for (const d of FAMILY) {
+      const wobble = d.baby ? Math.sin(time * 0.9 + d.phase) * 0.25 : Math.sin(time * 0.3 + d.phase) * 0.15;
+      tmp.copy(swim.start)
+        .addScaledVector(swim.dir, swim.s + d.f + (d.baby ? Math.sin(time * 0.5) * 0.2 : 0))
+        .addScaledVector(side, d.s + wobble);
+      const bob = Math.sin(time * (d.baby ? 2.1 : 1.4) + d.phase) * 0.02 * d.scale;
+      const rotY = heading + Math.sin(time * 0.4 + d.phase) * (d.baby ? 0.25 : 0.1);
+      d.mesh.position.set(tmp.x, bob, tmp.z);
+      d.mesh.rotation.set(Math.sin(time * 1.1 + d.phase) * 0.03, rotY, Math.sin(time * 0.9 + d.phase) * 0.025);
+      d.mesh.scale.setScalar(d.scale);
+      const h = d.mesh.userData.head;
+      h.rotation.y = Math.sin(time * 0.23 + d.phase) * 0.35;
+      h.rotation.z = Math.max(0, Math.sin(time * 0.31 + d.phase)) ** 6 * -0.35;
+      d.refl.position.set(tmp.x, -bob, tmp.z);
+      d.refl.rotation.copy(d.mesh.rotation);
+      d.refl.scale.set(d.scale, -d.scale, d.scale);
+      d.refl.userData.head.rotation.copy(h.rotation);
+    }
+  }
+
+  // ---------- Camera: horizon at the top, settles over the water as you scroll ----------
+  const camFrom = { pos: new THREE.Vector3(0, 1.8, 11), tgt: new THREE.Vector3(0, 1.55, -30) };
+  const camTo   = { pos: new THREE.Vector3(0, 8.0, 8.5), tgt: new THREE.Vector3(0, 0, -3) };
+  const tgt = new THREE.Vector3();
+  let prog = Math.min(1, scrollY / (innerHeight * 1.1));
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+
+  // ---------- Pointer: the faintest touch on the water ----------
+  const ray = new THREE.Raycaster();
+  const ndc = new THREE.Vector2();
+  const plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+  const hit = new THREE.Vector3();
+  const lastHit = new THREE.Vector3(1e9, 0, 0);
+  let lastT = 0;
+  function waterPoint(e) {
+    ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    return ray.ray.intersectPlane(plane, hit);
+  }
+  addEventListener('pointermove', (e) => {
+    mouse.x = (e.clientX / innerWidth) * 2 - 1;
+    mouse.y = (e.clientY / innerHeight) * 2 - 1;
+    if (e.pointerType !== 'mouse' || reduceMotion) return;
+    const now = performance.now();
+    if (now - lastT < 50) return;
+    if (waterPoint(e) && hit.distanceTo(lastHit) > 0.3) {
+      addDrop(hit.x, hit.z, 0.22, 0.03);
+      lastHit.copy(hit);
+      lastT = now;
+    }
+  }, { passive: true });
+  addEventListener('pointerdown', (e) => {
+    if (waterPoint(e)) addDrop(hit.x, hit.z, 0.32, 0.28);
+  }, { passive: true });
+
+  function resize() {
+    camera.aspect = innerWidth / innerHeight;
+    camera.fov = camera.aspect < 0.8 ? 58 : 45;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight, false);
+  }
+  addEventListener('resize', resize);
+  resize();
+
+  // ---------- Loop ----------
+  const clock = new THREE.Clock();
+  const STEP = 1 / 60;
+  let acc = 0, time = 0, first = true;
+
+  renderer.setAnimationLoop(() => {
+    const dt = Math.min(clock.getDelta(), 0.05);
+    time += dt;
+
+    const target = Math.min(1, scrollY / (innerHeight * 1.1));
+    prog += (target - prog) * (1 - Math.exp(-dt * 2.4));
+    const e = prog * prog * (3 - 2 * prog);
+    mouse.sx += (mouse.x - mouse.sx) * (1 - Math.exp(-dt * 1.5));
+    mouse.sy += (mouse.y - mouse.sy) * (1 - Math.exp(-dt * 1.5));
+    camera.position.lerpVectors(camFrom.pos, camTo.pos, e);
+    tgt.lerpVectors(camFrom.tgt, camTo.tgt, e);
+    if (!reduceMotion) {
+      camera.position.x += mouse.sx * 0.4;
+      camera.position.y += -mouse.sy * 0.12;
+    }
+    camera.lookAt(tgt);
+    sky.position.copy(camera.position);
+
+    updateLeaves(dt, time);
+    updateDuck(dt, time);
+    reflTime.value = time;
+
+    flushDrops();
+    acc += dt;
+    let steps = 0;
+    while (acc >= STEP && steps < 3) { simPass(updateMat); acc -= STEP; steps++; }
+    if (steps === 3) acc = 0;
+
+    waterMat.uniforms.uSim.value = simA.texture;
+    waterMat.uniforms.uTime.value = time;
+
+    renderer.setRenderTarget(null);
+    renderer.render(scene, camera);
+
+    if (first) { first = false; canvas.classList.add('ready'); }
+  });
+})();
+</script>
+</body>
+</html>
