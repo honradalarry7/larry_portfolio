@@ -225,6 +225,78 @@
     .voices-track { animation: none; }
   }
 
+  /* ---------- Showcase: projects you can see running ---------- */
+  .showcase { display: grid; gap: clamp(26px, 4vw, 44px); margin-bottom: clamp(56px, 9vh, 96px); }
+  .show-card { overflow: hidden; transition: border-color .8s var(--ease); }
+  .show-card:hover { border-color: var(--hair-strong); }
+  .show-bar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; border-bottom: 1px solid var(--hair);
+    background: rgba(8, 13, 16, .55);
+  }
+  .show-bar .dots { display: flex; gap: 6px; flex: none; }
+  .show-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--hair-strong); }
+  .show-bar .addr {
+    flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: .74rem; letter-spacing: .03em; color: var(--muted);
+  }
+  .show-bar .state {
+    flex: none; display: inline-flex; align-items: center; gap: 7px;
+    font-size: .68rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft);
+  }
+  .show-bar .state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6fbf8b; box-shadow: 0 0 0 3px rgba(111, 191, 139, .18); }
+  .show-bar .state.rec::before { background: var(--accent); box-shadow: 0 0 0 3px rgba(201, 182, 142, .18); }
+
+  .show-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #0d1117; }
+  .show-media.light { background: #f2f4f7; }
+  .show-media > img, .show-media > video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: top left; display: block;
+  }
+  .show-media iframe {
+    position: absolute; top: 0; left: 0; border: 0;
+    transform-origin: 0 0; opacity: 0; transition: opacity .9s var(--ease);
+    pointer-events: none;
+  }
+  .show-media iframe.on { opacity: 1; }
+  .show-media.active iframe { pointer-events: auto; }
+  .show-hint {
+    position: absolute; inset: 0; z-index: 2; width: 100%;
+    display: flex; align-items: flex-end; justify-content: center;
+    padding: 0 0 18px; margin: 0; border: 0; background: none; cursor: pointer;
+    font: inherit; color: inherit;
+  }
+  .show-hint span {
+    font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink);
+    padding: 9px 18px; border-radius: 999px;
+    background: rgba(8, 13, 16, .82); border: 1px solid var(--hair-strong);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    transition: border-color .5s var(--ease), color .5s var(--ease);
+  }
+  .show-hint:hover span, .show-hint:focus-visible span { border-color: var(--accent); color: var(--accent); }
+  .show-hint:focus-visible { outline: none; }
+  .show-media.active .show-hint { display: none; }
+
+  .show-body {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 4vw, 52px);
+    padding: clamp(24px, 3.6vw, 40px);
+  }
+  .show-body .num { font-family: var(--serif); font-style: italic; color: var(--accent); font-size: 1.1rem; }
+  .show-body h3 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.6rem, 2.6vw, 2rem); line-height: 1.15; margin: 8px 0 12px; }
+  .show-body .what { margin: 0 0 22px; font-size: 1.04rem; color: var(--ink); }
+  .show-body .note { margin: 18px 0 0; font-size: .8rem; color: var(--muted); }
+  .show-links { display: flex; flex-wrap: wrap; gap: 12px 26px; font-size: .92rem; }
+  .show-body ul.points { list-style: none; margin: 0 0 22px; padding: 0; }
+  .show-body ul.points li { position: relative; padding-left: 22px; margin-bottom: 9px; color: var(--ink-soft); font-size: .93rem; }
+  .show-body ul.points li::before { content: ""; position: absolute; left: 0; top: .82em; width: 10px; height: 1px; background: var(--accent); opacity: .7; }
+  @media (max-width: 820px) {
+    .show-body { grid-template-columns: 1fr; }
+    .show-media { aspect-ratio: 4 / 3; }
+    .show-bar .addr { display: none; }
+    .show-bar { justify-content: space-between; }
+  }
+  .sub-eyebrow { font-size: .74rem; letter-spacing: .24em; text-transform: uppercase; color: var(--muted); margin: 0 0 22px; }
+
   /* ---------- Projects ---------- */
   .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .project-card { padding: 34px 30px 36px; transition: border-color .8s var(--ease), transform .8s var(--ease); }
@@ -452,6 +524,108 @@
     <div class="wrap">
       <p class="eyebrow reveal">Selected Projects</p>
       <h2 class="reveal">AI &amp; automation, <em>quietly at work.</em></h2>
+
+      <div class="showcase">
+        <!-- 01 · project-1 · live copy of the dashboard, fed by a snapshot of the real API output -->
+        <article class="show-card panel reveal">
+          <div class="show-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="addr">Telecom Churn Analytics — retention dashboard</span>
+            <span class="state">Live demo</span>
+          </div>
+          <div class="show-media light" data-demo="demos/churn/" data-title="Telecom Churn Analytics dashboard, live demo">
+            <img src="assets/projects/churn.jpg" alt="Churn dashboard: 5,000 customers scored, 545 high-risk, model comparison table and a ranked retention list" loading="lazy" width="1100" height="688">
+            <button class="show-hint" type="button"><span>Click to use the dashboard</span></button>
+          </div>
+          <div class="show-body">
+            <div>
+              <span class="num">01</span>
+              <h3>Telecom Churn Analytics</h3>
+              <p class="what">Predicts which telecom customers are about to leave, and hands the retention team a ranked list with a recommended action for each one.</p>
+              <div class="show-links">
+                <a class="textlink" href="demos/churn/" target="_blank" rel="noopener">Open full demo</a>
+                <a class="textlink" href="https://github.com/honradalarry7/risk-analysis" target="_blank" rel="noopener">Source on GitHub</a>
+              </div>
+            </div>
+            <div>
+              <ul class="points">
+                <li>SQL ETL over CRM and billing tables, feature engineering and batch scoring of 5,000 customers.</li>
+                <li>Logistic regression, random forest and gradient boosting compared on ROC-AUC, precision and recall.</li>
+                <li>Flask REST API and an AngularJS dashboard showing revenue at risk by risk band.</li>
+              </ul>
+              <ul class="tags"><li>Python</li><li>pandas</li><li>scikit-learn</li><li>Flask</li><li>SQLite</li><li>AngularJS</li></ul>
+              <p class="note">Synthetic data. The demo runs the real dashboard on a saved snapshot of the API output.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 02 · project-2 · the dashboard built in demo mode (in-browser simulated stream) -->
+        <article class="show-card panel reveal">
+          <div class="show-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="addr">PulseWatch — real-time event intelligence</span>
+            <span class="state">Live demo</span>
+          </div>
+          <div class="show-media" data-demo="demos/pulsewatch/" data-title="PulseWatch live alert dashboard, demo mode">
+            <img src="assets/projects/pulsewatch.jpg" alt="PulseWatch dashboard: world incident map, active incidents and a live feed of severity-ranked alerts" loading="lazy" width="1100" height="688">
+            <button class="show-hint" type="button"><span>Click to use the dashboard</span></button>
+          </div>
+          <div class="show-body">
+            <div>
+              <span class="num">02</span>
+              <h3>PulseWatch</h3>
+              <p class="what">Finds breaking events — earthquakes, fires, floods, outages — in a high-volume stream of posts, groups reports into incidents and routes prioritized alerts in under a second.</p>
+              <div class="show-links">
+                <a class="textlink" href="demos/pulsewatch/" target="_blank" rel="noopener">Open full demo</a>
+                <a class="textlink" href="https://github.com/honradalarry7/pluse-watch" target="_blank" rel="noopener">Source on GitHub</a>
+              </div>
+            </div>
+            <div>
+              <ul class="points">
+                <li>Go ingest into Kafka, Python consumer-group workers with dedup, micro-batching, retries and a dead-letter queue.</li>
+                <li>Two models scored in parallel (TF-IDF + logistic regression, PyTorch EmbeddingBag) and combined as a weighted ensemble.</li>
+                <li>Spring WebFlux alert router with backpressure and incident clustering, streaming to a React dashboard over SSE.</li>
+              </ul>
+              <ul class="tags"><li>Kafka</li><li>Go</li><li>Python</li><li>FastAPI</li><li>PyTorch</li><li>Spring WebFlux</li><li>React</li><li>Prometheus</li><li>Grafana</li></ul>
+              <p class="note">The demo is the real dashboard in demo mode: the event stream is simulated in your browser.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- 03 · project-3 · needs a Python backend and an LLM, so this is a recording of a real run -->
+        <article class="show-card panel reveal">
+          <div class="show-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="addr">PolicyLens — cited answers over policy documents</span>
+            <span class="state rec">Recorded run</span>
+          </div>
+          <div class="show-media light">
+            <video src="assets/projects/policylens.webm" poster="assets/projects/policylens.png" muted loop playsinline preload="none"
+                   aria-label="Recording of PolicyLens: two insurance policies are uploaded and indexed, a question is asked, and the answer appears with a citation to the policy page and section"></video>
+          </div>
+          <div class="show-body">
+            <div>
+              <span class="num">03</span>
+              <h3>PolicyLens</h3>
+              <p class="what">Upload insurance policies, ask a question in plain language, and get an answer where every statement links back to the page and section it came from.</p>
+              <div class="show-links">
+                <a class="textlink" href="https://github.com/honradalarry7/policyLens" target="_blank" rel="noopener">Source on GitHub</a>
+              </div>
+            </div>
+            <div>
+              <ul class="points">
+                <li>Section-aware chunking, then hybrid retrieval: BM25 and MiniLM vectors in FAISS, rank fusion and a cross-encoder reranker.</li>
+                <li>A tool-calling agent decides which searches to run before it answers.</li>
+                <li>Grounding check: citations to passages that were never retrieved are dropped, and uncited answers are flagged for review.</li>
+              </ul>
+              <ul class="tags"><li>Python</li><li>FastAPI</li><li>FAISS</li><li>SentenceTransformers</li><li>BM25</li><li>Ollama</li><li>Groq</li></ul>
+              <p class="note">Recording of a real run on fictional sample policies. It needs a Python backend and an LLM, so it is not hosted live here.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="sub-eyebrow reveal">Other work</p>
       <div class="projects">
         <article class="project-card panel reveal">
           <span class="num">01</span>
@@ -572,6 +746,58 @@
     function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 40); }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
+  })();
+</script>
+
+<!-- Showcase cards: load each live demo when its card scrolls into view; play recordings only while visible -->
+<script>
+  (function () {
+    var medias = [].slice.call(document.querySelectorAll('.show-media'));
+    if (!medias.length) return;
+    var canObserve = 'IntersectionObserver' in window;
+
+    // The demos are desktop dashboards: render them at a comfortable width and scale to fit the card.
+    function fit(media) {
+      var frame = media.querySelector('iframe');
+      if (!frame) return;
+      var w = media.clientWidth, h = media.clientHeight;
+      var logical = Math.max(w, Math.min(1100, w * 1.7));
+      var scale = w / logical;
+      frame.style.width = logical + 'px';
+      frame.style.height = (h / scale) + 'px';
+      frame.style.transform = 'scale(' + scale + ')';
+    }
+
+    function load(media) {
+      if (media.querySelector('iframe')) return;
+      var frame = document.createElement('iframe');
+      frame.title = media.getAttribute('data-title') || 'Live demo';
+      frame.setAttribute('loading', 'lazy');
+      frame.addEventListener('load', function () { frame.classList.add('on'); });
+      frame.src = media.getAttribute('data-demo');
+      media.insertBefore(frame, media.querySelector('.show-hint'));
+      fit(media);
+    }
+
+    medias.forEach(function (media) {
+      var video = media.querySelector('video');
+      var hint = media.querySelector('.show-hint');
+      if (hint) {
+        // Until clicked, the page scrolls normally over the demo; leaving the card hands scrolling back.
+        hint.addEventListener('click', function () { load(media); media.classList.add('active'); });
+        media.addEventListener('mouseleave', function () { media.classList.remove('active'); });
+      }
+      if (video && window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { video.controls = true; video = null; }
+      if (!canObserve) { if (media.hasAttribute('data-demo')) load(media); if (video) video.controls = true; return; }
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (media.hasAttribute('data-demo') && en.isIntersecting) load(media);
+          if (video) { if (en.isIntersecting) { var p = video.play(); if (p && p.catch) p.catch(function () { video.controls = true; }); } else video.pause(); }
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.15 }).observe(media);
+    });
+
+    window.addEventListener('resize', function () { medias.forEach(fit); });
   })();
 </script>
 
